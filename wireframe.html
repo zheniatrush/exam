@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe - AdminPulse</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px;
+      color: #20242c;
+      background: #f2f4f7;
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 0;
+    }
+    h1 { margin: 0 0 18px; }
+    .frame {
+      min-height: 720px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 16px;
+      padding: 16px;
+      border: 2px solid #7a8494;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .block {
+      border: 2px dashed #7a8494;
+      border-radius: 8px;
+      background: #eef2f6;
+      display: grid;
+      place-items: center;
+      color: #4e5969;
+      font-weight: 700;
+      text-align: center;
+      padding: 12px;
+    }
+    .sidebar { display: grid; grid-template-rows: 70px repeat(5, 48px) 1fr; gap: 12px; }
+    .content { display: grid; grid-template-rows: 92px 110px 1fr; gap: 16px; }
+    .top { display: grid; grid-template-columns: 1fr 360px; gap: 16px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .main { display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px; }
+    .left { display: grid; grid-template-rows: 260px 1fr; gap: 16px; }
+    .right { display: grid; grid-template-rows: 220px 280px 1fr; gap: 16px; }
+    @media (max-width: 800px) {
+      body { padding: 16px; }
+      .frame, .top, .metrics, .main { grid-template-columns: 1fr; }
+      .frame { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Wireframe: система адміністратора AdminPulse</h1>
+  <div class="frame">
+    <aside class="sidebar">
+      <div class="block">Логотип</div>
+      <div class="block">Навігація</div>
+      <div class="block">Замовлення</div>
+      <div class="block">Користувачі</div>
+      <div class="block">Модерація</div>
+      <div class="block">Звіти</div>
+      <div class="block">Стан системи</div>
+    </aside>
+    <main class="content">
+      <section class="top">
+        <div class="block">Заголовок сторінки</div>
+        <div class="block">Пошук + дії</div>
+      </section>
+      <section class="metrics">
+        <div class="block">KPI 1</div>
+        <div class="block">KPI 2</div>
+        <div class="block">KPI 3</div>
+        <div class="block">KPI 4</div>
+      </section>
+      <section class="main">
+        <div class="left">
+          <div class="block">Графік замовлень</div>
+          <div class="block">Таблиця операцій</div>
+        </div>
+        <div class="right">
+          <div class="block">Джерела трафіку</div>
+          <div class="block">Карта доставок</div>
+          <div class="block">Активність і модерація</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

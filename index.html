@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdminPulse - панель адміністратора</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Головна навігація">
+      <a class="brand" href="#" aria-label="AdminPulse">
+        <span class="brand-mark">A</span>
+        <span>AdminPulse</span>
+      </a>
+
+      <nav class="nav-list">
+        <a class="nav-item active" href="#overview">
+          <span class="icon" aria-hidden="true">⌂</span>
+          Огляд
+        </a>
+        <a class="nav-item" href="#orders">
+          <span class="icon" aria-hidden="true">▣</span>
+          Замовлення
+        </a>
+        <a class="nav-item" href="#users">
+          <span class="icon" aria-hidden="true">◉</span>
+          Користувачі
+        </a>
+        <a class="nav-item" href="#moderation">
+          <span class="icon" aria-hidden="true">◇</span>
+          Модерація
+        </a>
+        <a class="nav-item" href="#reports">
+          <span class="icon" aria-hidden="true">▤</span>
+          Звіти
+        </a>
+      </nav>
+
+      <div class="side-panel">
+        <p class="eyebrow">Стан системи</p>
+        <strong>98.7%</strong>
+        <span>доступність за добу</span>
+        <button class="ghost-btn" type="button" id="healthBtn">Перевірити</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Панель адміністратора</p>
+          <h1>Операційний центр маркетплейсу</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="search" for="searchInput">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Пошук за користувачем, товаром, ID">
+          </label>
+          <button class="icon-btn" type="button" id="themeToggle" aria-label="Змінити тему">◐</button>
+          <button class="primary-btn" type="button" id="exportBtn">Експорт</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" id="overview" aria-label="Ключові показники">
+        <article class="metric-card">
+          <span>Продажі</span>
+          <strong>₴842 560</strong>
+          <small class="positive">+12.4% за тиждень</small>
+        </article>
+        <article class="metric-card">
+          <span>Активні користувачі</span>
+          <strong>18 420</strong>
+          <small class="positive">+1 240 сьогодні</small>
+        </article>
+        <article class="metric-card">
+          <span>Очікують модерації</span>
+          <strong>36</strong>
+          <small class="warning">8 термінових</small>
+        </article>
+        <article class="metric-card">
+          <span>Доставки в дорозі</span>
+          <strong>1 128</strong>
+          <small>93% за графіком</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel revenue-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Аналітика</p>
+              <h2>Динаміка замовлень</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Період графіка">
+              <button class="segment active" type="button" data-range="day">День</button>
+              <button class="segment" type="button" data-range="week">Тиждень</button>
+              <button class="segment" type="button" data-range="month">Місяць</button>
+            </div>
+          </div>
+          <div class="chart" id="ordersChart" aria-label="Стовпчиковий графік замовлень"></div>
+        </article>
+
+        <article class="panel traffic-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Канали</p>
+              <h2>Джерела трафіку</h2>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut" aria-hidden="true"></div>
+            <ul class="legend">
+              <li><span class="dot direct"></span>Прямий вхід 42%</li>
+              <li><span class="dot ads"></span>Реклама 28%</li>
+              <li><span class="dot search-dot"></span>Пошук 20%</li>
+              <li><span class="dot social"></span>Соцмережі 10%</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel orders-panel" id="orders">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Замовлення</p>
+              <h2>Останні операції</h2>
+            </div>
+            <select id="statusFilter" aria-label="Фільтр статусів">
+              <option value="all">Усі статуси</option>
+              <option value="Оплачено">Оплачено</option>
+              <option value="В дорозі">В дорозі</option>
+              <option value="Перевірка">Перевірка</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Клієнт</th>
+                  <th>Сума</th>
+                  <th>Статус</th>
+                  <th>Час</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel map-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Логістика</p>
+              <h2>Навантаження доставок</h2>
+            </div>
+          </div>
+          <div class="delivery-map" aria-label="Інтерактивна карта навантаження доставок">
+            <button class="hub active" type="button" style="--x: 18%; --y: 32%;" data-hub="Київ" data-load="84%">Київ</button>
+            <button class="hub" type="button" style="--x: 42%; --y: 54%;" data-hub="Вінниця" data-load="51%">Вінниця</button>
+            <button class="hub" type="button" style="--x: 68%; --y: 38%;" data-hub="Харків" data-load="76%">Харків</button>
+            <button class="hub" type="button" style="--x: 62%; --y: 74%;" data-hub="Дніпро" data-load="63%">Дніпро</button>
+            <button class="hub" type="button" style="--x: 28%; --y: 72%;" data-hub="Одеса" data-load="58%">Одеса</button>
+          </div>
+          <div class="hub-info" id="hubInfo">Київ: завантаження складу 84%</div>
+        </article>
+
+        <article class="panel activity-panel" id="users">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Активність</p>
+              <h2>Події користувачів</h2>
+            </div>
+          </div>
+          <div class="activity-list" id="activityList"></div>
+        </article>
+
+        <article class="panel moderation-panel" id="moderation">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Модерація</p>
+              <h2>Черга перевірки</h2>
+            </div>
+          </div>
+          <div class="moderation-list">
+            <label><input type="checkbox"> 12 нових товарів без фото</label>
+            <label><input type="checkbox"> 8 скарг на описи товарів</label>
+            <label><input type="checkbox"> 5 продавців очікують верифікації</label>
+            <label><input type="checkbox"> 11 відгуків потребують перевірки</label>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
